@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANON CHAT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101322;color:white;font-family:Arial,sans-serif;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:480px;min-height:100vh;padding:25px 18px;display:flex;flex-direction:column}
+header{text-align:center;margin:25px 0}
+.logo{font-size:32px;font-weight:bold;color:#8b7cff}.logo span{color:#fff}
+.sub{color:#9298ae;font-size:14px}
+.panel{background:#1c2033;border-radius:20px;padding:25px 18px;text-align:center;margin-top:35px}
+.status{font-size:19px;margin:15px 0}
+button{border:0;border-radius:13px;padding:16px;width:100%;font-size:16px;font-weight:bold;cursor:pointer;background:#7867ff;color:white}
+.secondary{background:#30364e;margin-top:12px}
+#chat{display:none;flex:1;flex-direction:column}
+.messages{flex:1;min-height:300px;overflow-y:auto;background:#1c2033;border-radius:18px;padding:15px;margin:15px 0}
+.msg{background:#343953;padding:11px 14px;border-radius:14px;margin:9px 0;width:fit-content;max-width:85%;overflow-wrap:anywhere}
+.me{background:#6756e8;margin-left:auto}
+.inputrow{display:flex;gap:8px}
+input{min-width:0;flex:1;padding:14px;border:0;border-radius:12px;background:#252a40;color:white;font-size:16px}
+.inputrow button{width:65px;padding:10px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">ANON<span>CHAT</span></div><div class="sub">ესაუბრე უცნობ ადამიანს ანონიმურად</div></header>
+<div id="home" class="panel">
+<div style="font-size:55px">👤</div><h2>იპოვე თანამოსაუბრე</h2>
+<p class="sub">შენი ვინაობა არ გამოჩნდება</p>
+<button onclick="search()">მეწყვილის ძებნა</button>
+<p class="sub">საუბარი ანონიმურია</p>
+</div>
+<div id="waiting" class="panel" style="display:none">
+<div style="font-size:55px">🔎</div><div class="status">ვეძებთ თანამოსაუბრეს...</div>
+<p class="sub">გთხოვ, დაელოდე</p><button class="secondary" onclick="cancel()">გაუქმება</button>
+</div>
+<div id="chat">
+<div style="text-align:center;margin-top:15px"><b>👤 უცნობი</b><p class="sub">ანონიმური საუბარი</p></div>
+<div class="messages" id="messages"><div class="msg">გამარჯობა! 👋</div></div>
+<div class="inputrow"><input id="message" placeholder="დაწერე შეტყობინება..." onkeydown="if(event.key==='Enter')send()"><button onclick="send()">➤</button></div>
+<button class="secondary" onclick="next()">შემდეგი ადამიანი</button>
+</div>
+</div>
+<script>
+let timer;
+function search(){
+ document.getElementById('home').style.display='none';
+ document.getElementById('waiting').style.display='block';
+ timer=setTimeout(()=>{
+  document.getElementById('waiting').style.display='none';
+  alert('ეს დემო ვერსიაა. რეალური ადამიანების დასაკავშირებლად საჭიროა ონლაინ სერვერი.');
+  document.getElementById('home').style.display='block';
+ },10000);
+}
+function cancel(){clearTimeout(timer);document.getElementById('waiting').style.display='none';document.getElementById('home').style.display='block';}
+function send(){
+ const input=document.getElementById('message'), value=input.value.trim();
+ if(!value)return;
+ const msg=document.createElement('div');msg.className='msg me';msg.textContent=value;
+ document.getElementById('messages').appendChild(msg);input.value='';
+ document.getElementById('messages').scrollTop=document.getElementById('messages').scrollHeight;
+}
+function next(){document.getElementById('chat').style.display='none';document.getElementById('messages').innerHTML='';search();}
+</script>
+</body>
+</html>
